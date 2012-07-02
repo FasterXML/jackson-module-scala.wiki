@@ -6,6 +6,7 @@ Project is licensed under Apache License 2.0 (http://www.apache.org/licenses/LIC
 ## Documentation
 
 * 1.9.x: [[JavaDoc | http://FasterXML.github.com/jackson-module-scala/javadoc/1.9.1/]]
+* 2.x: [[ScalaDoc | http://fasterxml.github.com/jackson-module-scala/maven-site/scaladocs/index.html]]
 
 ## Artifacts
 
