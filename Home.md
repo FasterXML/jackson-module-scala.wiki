@@ -3,6 +3,10 @@
 ## License
 Project is licensed under Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0.txt)
 
+## Releases
+
+The lastest release is version 2.1.3, released on December 28, 2012. The release is published to the [[Maven central repository. | http://search.maven.org/#search%7Cga%7C1%7Cjackson-module-scala]]
+
 ## Documentation
 
 * 1.9.x: [[JavaDoc | http://FasterXML.github.com/jackson-module-scala/javadoc/1.9.1/]]
