@@ -10,7 +10,7 @@ However, this led to significant problems, for example, [implementing bridge met
 
 Enter Jackson, which at its core is a Java library. The Scala module has informed Jackson that `Option` is effectively a container type, but it relies on Java reflection to determined the contained type, and comes up with `Object`. Jackson has rules for dealing with this situation, which dictate that the dynamic type of `Object` values should be the closest natural Java type for the value: `java.lang.String` for strings, `java.lang.Integer`, `java.lang.Long`, or `java.math.BigInteger` for whole numbers, depending on what size the number fits into, and similarly `java.lang.Float`, `java.lang.Double`, or `java.lang.BigDecimal` for floating point values.
 
-The Scala compiler doesn't know what evil has been done in Java-land. It "knows" the value is a primitive `int` even if the JVM says object, so it attempts to cast the value to the relevant boxed type and unbox it. If the primitive type matches the type selected by Jackson, it works; otherwise the actual type protests such treatment in the form of a `ClassCastException`.
+The Scala compiler doesn't know what evil has been done in Java-land. It "knows" the value is a primitive `int` even if the JVM says `Object`, so it attempts to cast the value to the relevant boxed type and unbox it. If the primitive type matches the type selected by Jackson, it works; otherwise the actual type protests such treatment in the form of a `ClassCastException`.
 
 ## Possible solutions
 
@@ -25,7 +25,7 @@ The current workaround for this use case is to add the `@JsonDeserialize` annota
 * `contentAs` for collections or map values (supported)
 * `keyAs` for Map keys (currently unsupported)
 
-Examples of how to uses these annotations [can be found in the tests directory][2].
+Examples of how to use this annotation [can be found in the tests directory][2].
 
 [1]: https://issues.scala-lang.org/browse/SI-4388
 [2]: https://github.com/FasterXML/jackson-module-scala/blob/master/src/test/scala/com/fasterxml/jackson/module/scala/deser/PrimitiveContainerTest.scala
