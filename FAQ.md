@@ -1,3 +1,7 @@
+# How do I support Scala `Enumeration`
+
+[[Enumerations]]
+
 # Deserializing `Option[Int]` and other primitive challenges
 
 *TL;DR: Use `@JsonDeserialize(contentAs = classOf[java.lang.Integer])` on the offending member.*
