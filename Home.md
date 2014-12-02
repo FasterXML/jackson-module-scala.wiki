@@ -12,7 +12,7 @@ The lastest release is version 2.4.1, released on June 26, 2014. The release is 
 ## Documentation
 
 * 1.9.x: [[JavaDoc | http://FasterXML.github.com/jackson-module-scala/javadoc/1.9.1/]]
-* 2.x: [[ScalaDoc | http://fasterxml.github.com/jackson-module-scala/maven-site/scaladocs/index.html]]
+* 2.x: [[ScalaDoc | http://fasterxml.github.io/jackson-module-scala/latest/api/#com.fasterxml.jackson.module.scala.package]
 
 ## Artifacts
 
