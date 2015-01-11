@@ -18,7 +18,7 @@ The Scala compiler doesn't know what evil has been done in Java-land. It "knows"
 
 ## Possible solutions
 
-The best solution for this problem would be to use Scala reflection to determine the Scala type, and tell Jackson which boxed type it should use. This isn't possible for Scala 2.9, which doesn't have Scala reflection, nor for Scala 2.10, whose reflection API is experimental and is not thread-safe ([and cannot be made so](https://issues.scala-lang.org/browse/SI-6240)).
+The best solution for this problem would be to use Scala reflection to determine the Scala type, and tell Jackson which boxed type it should use. This solution is not without issues, for Scala reflection does not support anonymous or method-local types, and isn't a option at all for Scala 2.10, whose reflection API is experimental and is not thread-safe ([and cannot be made so](https://issues.scala-lang.org/browse/SI-6240)). This approach will not even be pursued until Scala 2.10 is no longer supported.
 
 The second best solution would be to read the `@ScalaSignature` annotation to determine the correct Scala type. This is a tricky proposition, as the API choices for this are limited (scalap exists but depends on the compiler, which is a large amount of code bloat for the task). For the intermediate term this is the best option available, but it is a significant task, and progress has been slow. It is unknown at this time when the work might be complete.
 
