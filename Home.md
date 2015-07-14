@@ -22,7 +22,3 @@ Most commonly artifacts are accessed using Maven, via Maven 2 repositories.
 * Artifact id: jackson-module-scala
 
 New releases are done using [[Sonatype Maven repository | http://oss.sonatype.org/index.html]], from which they are automatically copied (with an hour of delay) to the [[Central Maven repository | http://repo1.maven.org/]].
-
-Here are quick links to the central Maven repository for manual downloading:
-
-* 1.9.1: [[jar | http://repo1.maven.org/maven2/com/fasterxml/jackson-module-scala/1.9.1/jackson-module-scala-1.9.1.jar]]
