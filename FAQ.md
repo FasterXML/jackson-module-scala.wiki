@@ -26,8 +26,8 @@ The second best solution would be to read the `@ScalaSignature` annotation to de
 
 The current workaround for this use case is to add the `@JsonDeserialize` annotation to the member being targeted. Specifically, this annotation has a set of parameters that can be used for different situations:
 
-* `contentAs` for collections or map values (supported)
-* `keyAs` for Map keys (currently unsupported)
+* `contentAs` for collections or map values
+* `keyAs` for Map keys
 
 Examples of how to use this annotation [can be found in the tests directory][2].
 
