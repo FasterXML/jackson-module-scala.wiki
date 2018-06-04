@@ -7,16 +7,15 @@ Project is licensed under Apache License 2.0 (http://www.apache.org/licenses/LIC
 
 ## Releases
 
-The lastest release is version 2.7.2, released on February 29, 2016. The release is published to the [[Maven central repository. | http://search.maven.org/#search%7Cga%7C1%7Cjackson-module-scala]]
+The lastest release is version 2.9.5, released on March 28, 2018. The release is published to the [[Maven central repository. | http://search.maven.org/#search%7Cga%7C1%7Cjackson-module-scala]]
 
 ## Documentation
 
-* 1.9.x: [[JavaDoc | http://FasterXML.github.com/jackson-module-scala/javadoc/1.9.1/]]
 * 2.x: [[ScalaDoc | http://fasterxml.github.io/jackson-module-scala/latest/api/#com.fasterxml.jackson.module.scala.package]]
 
 ## Artifacts
 
-Most commonly artifacts are accessed using Maven, via Maven 2 repositories.
+Most commonly, artifacts are accessed using Maven, via Maven 2 repositories.
 
 * Group id: com.fasterxml.jackson.module (changed from com.fasterxml between version 1.9.3 and 2.1.2)
 * Artifact id: jackson-module-scala
