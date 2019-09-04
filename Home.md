@@ -7,7 +7,7 @@ Project is licensed under Apache License 2.0 (http://www.apache.org/licenses/LIC
 
 ## Releases
 
-The lastest release is version 2.9.5, released on March 28, 2018. The release is published to the [[Maven central repository. | http://search.maven.org/#search%7Cga%7C1%7Cjackson-module-scala]]
+The lastest release is version 2.9.9, released on May 19, 2019. The release is published to the [[Maven central repository. | http://search.maven.org/#search%7Cga%7C1%7Cjackson-module-scala]]
 
 ## Documentation
 
