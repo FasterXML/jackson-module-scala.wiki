@@ -6,8 +6,9 @@
 Project is licensed under Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0.txt)
 
 ## Releases
-
-The lastest release is version 2.9.9, released on May 19, 2019. The release is published to the [[Maven central repository. | http://search.maven.org/#search%7Cga%7C1%7Cjackson-module-scala]]
+* [[Release Notes | https://github.com/FasterXML/jackson-module-scala/blob/master/release-notes/VERSION.md]]
+* [[Release Tags | https://github.com/FasterXML/jackson-module-scala/releases]]
+* The release is published to the [[Maven central repository. | http://search.maven.org/#search%7Cga%7C1%7Cjackson-module-scala]]
 
 ## Documentation
 
