@@ -22,6 +22,15 @@ These alternatives will work without issue.
 * Option[BigInt]
 * Option[java.lang.Integer]
 
+## JsonDeserialize annotation
+
+The current workaround for this use case is to add the `@JsonDeserialize` annotation to the member being targeted ([Java examples](https://www.baeldung.com/jackson-annotations#5-jsondeserialize)). Specifically, this annotation has a set of parameters that can be used for different situations:
+
+* `contentAs` for collections or map values
+* `keyAs` for Map keys
+
+Examples of how to use this annotation [can be found in the tests directory][2].
+
 ## Registering a custom deserializer for your class.
 
 Baeldung have some good Jackson docs. The docs focus on Java use cases but they should be usable for Scala use cases. They have one about registering a [custom deserializer](https://www.baeldung.com/jackson-deserialization).
@@ -38,15 +47,6 @@ The best solution for this problem would be to use Scala reflection to determine
 At one stage, reading the `@ScalaSignature` annotation to determine the correct Scala type seemed like an option - but this is not supported in Scala 3.
 
 Scala macros might also be an option but Scala 2 and [Scala 3](https://github.com/gzoller/scala-reflection) have very different macro solutions. 
-
-## Current workarounds
-
-The current workaround for this use case is to add the `@JsonDeserialize` annotation to the member being targeted ([Java examples](https://www.baeldung.com/jackson-annotations#5-jsondeserialize). Specifically, this annotation has a set of parameters that can be used for different situations:
-
-* `contentAs` for collections or map values
-* `keyAs` for Map keys
-
-Examples of how to use this annotation [can be found in the tests directory][2].
 
 [1]: https://issues.scala-lang.org/browse/SI-4388
 [2]: https://github.com/FasterXML/jackson-module-scala/blob/master/src/test/scala/com/fasterxml/jackson/module/scala/deser/PrimitiveContainerTest.scala
