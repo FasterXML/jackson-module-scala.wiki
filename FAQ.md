@@ -35,10 +35,20 @@ Examples of how to use this annotation [can be found in the tests directory][2].
 
 Baeldung have some good Jackson docs. The docs focus on Java use cases but they should be usable for Scala use cases. They have one about registering a [custom deserializer](https://www.baeldung.com/jackson-deserialization).
 
-## Jackson 2.13.0
+## Jackson 2.13.1
 
-jackson-module-scala 2.13.0 adds `ScalaAnnotationIntrospector.registerReferencedType` - that can be used if you can't annotate the class.
-This [approach](https://github.com/FasterXML/jackson-module-scala/pull/545) is experimental.
+jackson-module-scala 2.13.1 adds `ScalaAnnotationIntrospectorModule.registerReferencedType` - that can be used if you can't annotate the class. (jackson-module-scala 2.13.0 had `ScalaAnnotationIntrospector.registerReferencedType` but this is now deprecated in favour of the newer method.
+
+```
+  case class OptionLong(valueLong: Option[Long])
+  case class WrappedOptionLong(text: String, wrappedLong: OptionLong)
+
+    ScalaAnnotationIntrospectorModule.registerReferencedValueType(classOf[OptionLong], "valueLong", classOf[Long])
+```
+
+If you want to deserialize JSON to OptionLong or WrappedOptionLong, then this `registerReferencedValueType` will inform jackson-module-scala that valueLong is an optional Long - because jackson-module-scala currently can't infer this.
+
+Another Scala 3 solution released for jackson-module-scala 2.13 is [jackson-scala3-reflection-extensions](https://github.com/pjfanning/jackson-scala3-reflection-extensions).
 
 ## Possible future solutions
 
