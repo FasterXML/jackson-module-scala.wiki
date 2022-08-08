@@ -47,7 +47,7 @@ jackson-module-scala 2.13.1 adds `ScalaAnnotationIntrospectorModule.registerRefe
   case class OptionLong(valueLong: Option[Long])
   case class WrappedOptionLong(text: String, wrappedLong: OptionLong)
 
-    ScalaAnnotationIntrospectorModule.registerReferencedValueType(classOf[OptionLong], "valueLong", classOf[Long])
+  ScalaAnnotationIntrospectorModule.registerReferencedValueType(classOf[OptionLong], "valueLong", classOf[Long])
 ```
 
 If you want to deserialize JSON to OptionLong or WrappedOptionLong, then this `registerReferencedValueType` will inform jackson-module-scala that valueLong is an optional Long - because jackson-module-scala currently can't infer this.
