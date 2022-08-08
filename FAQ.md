@@ -4,9 +4,9 @@
 
 # Deserializing `Option[Int]`, `Seq[Int]` and other primitive challenges
 
-*TL;DR: Use `@JsonDeserialize(contentAs = classOf[java.lang.Integer])` or `@JsonDeserialize(contentAs = classOf[Int])` on the offending member.*
+*TL;DR: Add one of the reflection based extensions (see [Related Projects](https://github.com/FasterXML/jackson-module-scala#related-projects)). Or use `@JsonDeserialize(contentAs = classOf[java.lang.Integer])` or `@JsonDeserialize(contentAs = classOf[Int])` on the offending member.*
 
-## What is happening, and why
+## What is happening, and why?
 
 Scala, unlike Java, supports using primitive types as type arguments to generic classes. However, this is not supported by the JVM; there is no way to represent `java.lang.List<int>`, as an example. Prior to Scala 2.9, the compiler would represent `Option[Int]` as `Option[java.lang.Integer]` to the JVM, which would appear to naturally fall out of the requirement to use reference types as type parameters.
 
@@ -16,7 +16,11 @@ Enter Jackson, which at its core is a Java library. The Scala module has informe
 
 The Scala compiler doesn't know what evil has been done in Java-land. It "knows" the value is a primitive `int` even if the JVM says `Object`, so it attempts to cast the value to the relevant boxed type and unbox it. If the primitive type matches the type selected by Jackson, it works; otherwise the actual type protests such treatment in the form of a `ClassCastException`.
 
-## Using alternatives to `Option[Int]`, `Seq[Int]`
+## Scala Reflection based extensions
+
+See [Related Projects](https://github.com/FasterXML/jackson-module-scala#related-projects). These extensions work with jackson-module-scala v2.13 and above.
+
+## Using alternative types to `Option[Int]`, `Seq[Int]`
 
 These alternatives will work without issue.
 * Option[BigInt]
@@ -48,15 +52,8 @@ jackson-module-scala 2.13.1 adds `ScalaAnnotationIntrospectorModule.registerRefe
 
 If you want to deserialize JSON to OptionLong or WrappedOptionLong, then this `registerReferencedValueType` will inform jackson-module-scala that valueLong is an optional Long - because jackson-module-scala currently can't infer this.
 
-Another Scala 3 solution released for jackson-module-scala 2.13 is [jackson-scala3-reflection-extensions](https://github.com/pjfanning/jackson-scala3-reflection-extensions).
+This the mechanism used under the hood by [jackson-scala-reflect-extensions](https://github.com/pjfanning/jackson-scala-reflect-extensions) and [jackson-scala3-reflection-extensions](https://github.com/pjfanning/jackson-scala3-reflection-extensions).
 
-## Possible future solutions
-
-The best solution for this problem would be to use Scala reflection to determine the Scala type, and tell Jackson which boxed type it should use. This solution is not without issues, for Scala reflection does not support anonymous or method-local types, and isn't a option at all for Scala 2.10, whose reflection API is experimental and is not thread-safe ([and cannot be made so](https://issues.scala-lang.org/browse/SI-6240)). Scala Reflection is no longer fully supported in Scala 3 but there may be alternatives like [izumi-reflect](https://github.com/zio/izumi-reflect) and [scala-reflection](https://github.com/gzoller/scala-reflection).
-
-At one stage, reading the `@ScalaSignature` annotation to determine the correct Scala type seemed like an option - but this is not supported in Scala 3.
-
-Scala macros might also be an option but Scala 2 and [Scala 3](https://github.com/gzoller/scala-reflection) have very different macro solutions. 
 
 [1]: https://issues.scala-lang.org/browse/SI-4388
 [2]: https://github.com/FasterXML/jackson-module-scala/blob/master/src/test/scala/com/fasterxml/jackson/module/scala/deser/PrimitiveContainerTest.scala
