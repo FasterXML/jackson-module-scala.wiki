@@ -35,6 +35,16 @@ The current workaround for this use case is to add the `@JsonDeserialize` annota
 
 Examples of how to use this annotation [can be found in the tests directory][2].
 
+For a class you cannot change, put the annotation on a [Jackson mix-in](https://github.com/FasterXML/jackson-docs/wiki/JacksonMixInAnnotations) with a member of the same name and register it on the mapper:
+
+```scala
+trait OptionLongMixin {
+  @JsonDeserialize(contentAs = classOf[Long]) def valueLong: Option[Long]
+}
+val mapper = JsonMapper.builder().addModule(DefaultScalaModule)
+  .addMixIn(classOf[OptionLong], classOf[OptionLongMixin]).build()
+```
+
 ## Registering a custom deserializer for your class.
 
 Baeldung have some good Jackson docs. The docs focus on Java use cases but they should be usable for Scala use cases. They have one about registering a [custom deserializer](https://www.baeldung.com/jackson-deserialization).
@@ -81,7 +91,18 @@ enum Shape derives ScalaTypeInfo:
   case Dot
 ```
 
-A `@JsonDeserialize` annotation on a field takes precedence over anything `ScalaTypeInfo` derived for it, as does a `registerReferencedValueType` call made by hand. It is Scala 3 only; the `derives` clause does not compile on Scala 2, where the reflection extensions or the annotation remain the options.
+A class you cannot change is described by a Jackson mix-in that derives it. A trait extending the class describes the class's own members, so none is repeated; for a `final` class, which no trait can extend, a class with members of the same names (not necessarily all of them) does the same:
+
+```scala
+trait ErasedMixin extends Erased derives ScalaTypeInfo
+
+val mapper = JsonMapper.builder().addModule(DefaultScalaModule)
+  .addMixIn(classOf[Erased], classOf[ErasedMixin]).build()
+```
+
+What a mix-in derived is preferred to what the class itself derived, as a mix-in's annotations are preferred to the class's own.
+
+A `@JsonDeserialize` annotation on a field, or on a mix-in, takes precedence over anything `ScalaTypeInfo` derived for it, as does a `registerReferencedValueType` call made by hand. It is Scala 3 only; the `derives` clause does not compile on Scala 2, where the reflection extensions or the annotation remain the options.
 
 [1]: https://issues.scala-lang.org/browse/SI-4388
 [2]: https://github.com/FasterXML/jackson-module-scala/blob/master/src/test/scala/com/fasterxml/jackson/module/scala/deser/PrimitiveContainerTest.scala
