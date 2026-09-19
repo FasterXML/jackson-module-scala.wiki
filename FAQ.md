@@ -4,7 +4,7 @@
 
 # Deserializing `Option[Int]`, `Seq[Int]` and other primitive challenges
 
-*TL;DR: Add one of the reflection based extensions (see [Related Projects](https://github.com/FasterXML/jackson-module-scala#related-projects)). Or use `@JsonDeserialize(contentAs = classOf[java.lang.Integer])` or `@JsonDeserialize(contentAs = classOf[Int])` on the offending member.*
+*TL;DR: On Scala 3 with jackson-module-scala 3.3.0+, add `derives ScalaTypeInfo` to the case class (see [below](#scala-3-derives-scalatypeinfo)). Otherwise add one of the reflection based extensions (see [Related Projects](https://github.com/FasterXML/jackson-module-scala#related-projects)), or use `@JsonDeserialize(contentAs = classOf[java.lang.Integer])` or `@JsonDeserialize(contentAs = classOf[Int])` on the offending member.*
 
 ## What is happening, and why?
 
@@ -54,6 +54,23 @@ If you want to deserialize JSON to OptionLong or WrappedOptionLong, then this `r
 
 This the mechanism used under the hood by [jackson-scala-reflect-extensions](https://github.com/pjfanning/jackson-scala-reflect-extensions) and [jackson-scala3-reflection-extensions](https://github.com/pjfanning/jackson-scala3-reflection-extensions).
 
+
+## Scala 3: `derives ScalaTypeInfo`
+
+jackson-module-scala 3.3.0 (Jackson 3) adds `tools.jackson.module.scala.ScalaTypeInfo`, a Scala 3 type class that a case class can derive. The erased type arguments are captured at compile time by a macro, so nothing needs to be registered with the mapper and no reflection extension is needed:
+
+```scala
+import tools.jackson.module.scala.ScalaTypeInfo
+
+case class Erased(aLong: Option[Long], longs: Seq[Long], aStr: Option[String]) derives ScalaTypeInfo
+
+val mapper = JsonMapper.builder().addModule(DefaultScalaModule).build()
+mapper.readValue("""{"aLong":2,"longs":[3],"aStr":"x"}""", classOf[Erased]).aLong.map(_ + 1L) // Some(3L)
+```
+
+What is captured is the innermost content type where that is a Scala primitive - `Option[Long]`, `Seq[Int]`, `Option[Option[Long]]`, `Map[String, Long]`. Nothing is captured for `Option[String]`, because a reference type argument survives in the generic signature and needs no help. `Map[Long, String]` is not captured either: only the value side of a `Map` can be overridden.
+
+Under the hood this feeds the same `registerReferencedValueType` mechanism described above, and a `registerReferencedValueType` call made by hand takes precedence over a derived one. It is Scala 3 only; the `derives` clause does not compile on Scala 2, where the reflection extensions or the annotation remain the options.
 
 [1]: https://issues.scala-lang.org/browse/SI-4388
 [2]: https://github.com/FasterXML/jackson-module-scala/blob/master/src/test/scala/com/fasterxml/jackson/module/scala/deser/PrimitiveContainerTest.scala
