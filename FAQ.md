@@ -4,7 +4,7 @@
 
 # Deserializing `Option[Int]`, `Seq[Int]` and other primitive challenges
 
-*TL;DR: On Scala 3 with jackson-module-scala 3.3.0+, add `derives ScalaTypeInfo` to the case class (see [below](#scala-3-derives-scalatypeinfo)). Otherwise add one of the reflection based extensions (see [Related Projects](https://github.com/FasterXML/jackson-module-scala#related-projects)), or use `@JsonDeserialize(contentAs = classOf[java.lang.Integer])` or `@JsonDeserialize(contentAs = classOf[Int])` on the offending member.*
+*TL;DR: On Scala 3 with jackson-module-scala 3.3.0+, add `derives ScalaTypeInfo` to the case class (see [below](#scala-3-derives-scalatypeinfo)). Otherwise, use `@JsonDeserialize(contentAs = classOf[java.lang.Integer])` or `@JsonDeserialize(contentAs = classOf[Int])` on the offending member.*
 
 ## What is happening, and why?
 
