@@ -57,20 +57,31 @@ This the mechanism used under the hood by [jackson-scala-reflect-extensions](htt
 
 ## Scala 3: `derives ScalaTypeInfo`
 
-jackson-module-scala 3.3.0 (Jackson 3) adds `tools.jackson.module.scala.ScalaTypeInfo`, a Scala 3 type class that a case class can derive. The erased type arguments are captured at compile time by a macro, so nothing needs to be registered with the mapper and no reflection extension is needed:
+jackson-module-scala 3.3.0 (Jackson 3) adds `tools.jackson.module.scala.ScalaTypeInfo`, a Scala 3 type class that a case class can derive. The full type of each affected field is captured at compile time by a macro, so nothing needs to be registered with the mapper and no reflection extension is needed:
 
 ```scala
 import tools.jackson.module.scala.ScalaTypeInfo
 
-case class Erased(aLong: Option[Long], longs: Seq[Long], aStr: Option[String]) derives ScalaTypeInfo
+case class Erased(aLong: Option[Long], byId: Map[Long, String], pairs: Seq[(String, Long)]) derives ScalaTypeInfo
 
 val mapper = JsonMapper.builder().addModule(DefaultScalaModule).build()
-mapper.readValue("""{"aLong":2,"longs":[3],"aStr":"x"}""", classOf[Erased]).aLong.map(_ + 1L) // Some(3L)
+val read = mapper.readValue("""{"aLong":2,"byId":{"3":"x"},"pairs":[["a",4]]}""", classOf[Erased])
+read.aLong.map(_ + 1L)                 // Some(3L)
+read.byId.keys.map(_ + 1L)             // Set(4L)
+read.pairs.map(_._2 + 1L)              // Seq(5L)
 ```
 
-What is captured is the innermost content type where that is a Scala primitive - `Option[Long]`, `Seq[Int]`, `Option[Option[Long]]`, `Map[String, Long]`. Nothing is captured for `Option[String]`, because a reference type argument survives in the generic signature and needs no help. `Map[Long, String]` is not captured either: only the value side of a `Map` can be overridden.
+A primitive is put back wherever it sits in the type: the content of an `Option` or a collection, the key or the value of a `Map`, a slot of a tuple or an `Either`, the argument of a generic case class, or any nesting of those. Nothing is captured for `Option[String]`, because a reference type argument survives in the generic signature and needs no help, or for a field that mentions a type parameter of the class, which Jackson resolves from the type it is asked to read. Only constructor parameters are described; a `var` set after construction still needs the `@JsonDeserialize` annotation.
 
-Under the hood this feeds the same `registerReferencedValueType` mechanism described above, and a `registerReferencedValueType` call made by hand takes precedence over a derived one. It is Scala 3 only; the `derives` clause does not compile on Scala 2, where the reflection extensions or the annotation remain the options.
+Derive it on an `enum` or on the base of a `sealed` hierarchy and one clause covers every case or implementation (a `derives` cannot be written on an enum case):
+
+```scala
+enum Shape derives ScalaTypeInfo:
+  case Circle(radius: Option[Long])
+  case Dot
+```
+
+A `@JsonDeserialize` annotation on a field takes precedence over anything `ScalaTypeInfo` derived for it, as does a `registerReferencedValueType` call made by hand. It is Scala 3 only; the `derives` clause does not compile on Scala 2, where the reflection extensions or the annotation remain the options.
 
 [1]: https://issues.scala-lang.org/browse/SI-4388
 [2]: https://github.com/FasterXML/jackson-module-scala/blob/master/src/test/scala/com/fasterxml/jackson/module/scala/deser/PrimitiveContainerTest.scala
